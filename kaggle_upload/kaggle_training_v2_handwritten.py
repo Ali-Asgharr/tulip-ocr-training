@@ -175,11 +175,18 @@ def generate_with_confidence(pixel_values):
             pixel_values, output_scores=True, return_dict_in_generate=True
         )
     text = processor.batch_decode(out.sequences, skip_special_tokens=True)[0].strip()
-    transition_scores = model.compute_transition_scores(
-        out.sequences, out.scores, normalize_logits=True
-    )
-    valid = transition_scores[0][transition_scores[0] > -float("inf")]
-    confidence = float(torch.exp(valid.mean())) if len(valid) > 0 else 0.0
+    try:
+        transition_scores = model.compute_transition_scores(
+            out.sequences, out.scores, normalize_logits=True
+        )
+        valid = transition_scores[0][transition_scores[0] > -float("inf")]
+        confidence = float(torch.exp(valid.mean())) if len(valid) > 0 else 0.0
+    except RuntimeError:
+        # Rare edge case: a near-blank crop can produce a degenerate, very short
+        # beam-search sequence that breaks HF's internal beam-index alignment in
+        # compute_transition_scores. Treat it as automatically low-confidence
+        # instead of crashing the whole run.
+        confidence = 0.0
     return text, confidence
 
 print("\n" + "=" * 60)

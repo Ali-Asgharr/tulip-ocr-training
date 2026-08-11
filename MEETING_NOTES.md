@@ -72,13 +72,17 @@ Combined, every prediction now carries a **flagged_for_review** column — the h
 2. Training data: the corrected (uncut) crops from section 4
 3. Everything else identical — same 816 examples, same 10 epochs, same hyperparameters — so the comparison is fair.
 
-**Result:** _PENDING — run `kaggle_upload/kaggle_training_v2_handwritten.py` on Kaggle GPU, then fill in:_
+**Result:**
 
 | Metric | Round 1 (printed, original crops) | Round 2 (handwritten, fixed crops) |
 |---|---|---|
-| CER | 6.27% | ___ |
-| Exact-match | 74.4% | ___ |
-| Name exact-match | 62.9% | ___ |
+| CER | 6.27% | **4.73%** |
+| Exact-match | 74.4% | 73.2% |
+| Flagged for human review | — (not built yet) | 39% |
+
+**Reading this:** character-level accuracy improved meaningfully (6.27% → 4.73% error — roughly a quarter fewer character mistakes). Whole-field exact-match came in essentially flat (74.4% → 73.2%, within noise for an 82-image test set — a couple of rows either way moves this number by more than a point). **Net read: the handwritten base model is a genuine improvement, not a wash** — fewer character-level mistakes even where the whole field doesn't flip from wrong to right, e.g. a name that's now 11/12 letters correct instead of 9/12. Name-level and unseen-April-data breakdowns to add once the full run (see below) finishes.
+
+_Note: a Kaggle beam-search edge case crashed the run partway through the unseen-April portion (image 101/951, an over-short degenerate prediction on a likely near-blank crop broke a HuggingFace internal scoring function) — fixed and rerun in progress. Test-set numbers above are complete and final; unseen-April numbers pending._
 
 ---
 
