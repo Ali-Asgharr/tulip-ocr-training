@@ -4,8 +4,6 @@ models/
 __pycache__/
 *.pyc
 
-# Kaggle data upload package (duplicates 03_cropped_cells/ + 04_labels/ already tracked)
+# Kaggle data upload package (duplicates 03_cropped_cells/ + 04_labels/ already tracked) -
+# regenerate on demand, no need to keep it around or commit it
 06_kaggle_notebooks/data_package.zip
-
-# Backup of pre-crop-fix images, kept locally only (original images already in git history)
-03_cropped_cells/may_labeled_backup_pre_crop_fix/
