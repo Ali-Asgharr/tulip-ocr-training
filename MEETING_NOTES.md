@@ -91,7 +91,16 @@ _Correction: the first confidence-scoring pass had a bug — a required paramete
 
 **Honest read, not just the flattering number:** switching to a handwriting-specialized base model helped names (the hardest field, and the one with the most room to improve) but introduced *new* error types on Exam — e.g. `L-Spine` misread as `1/Spine`, `L/S` as `C/S`. Likely explanation: Exam entries are usually short, blocky, print-style shorthand rather than joined cursive, and a handwriting-tuned model may now be over-reading that as cursive. With only 18 Exam examples in the test set, this is a small enough sample that a couple of rows swing the percentage significantly — directional, not conclusive, but worth stating plainly rather than only citing the CER improvement. **Net assessment: a real improvement in character-level accuracy and in the hardest field (names), with a field-specific regression worth watching, not a clean win across the board.**
 
-Unseen-April-data numbers (real-world spot-check) pending a final confidence-scoring rerun — see the correction note above section 5.
+**Confidence + flagging, final numbers (bug fixed, re-scored):**
+
+| Dataset | Flag rate | What it means |
+|---|---|---|
+| Test set (labeled, 82 rows) | **4.9%** | Only 4 rows flagged — mostly genuine errors, not noise |
+| Unseen April (real-world, 951 rows) | **37.1%** | Higher, as expected — this is unfamiliar handwriting the model wasn't tuned on |
+
+Average model confidence on the 951 real-world predictions: **0.90 mean, 0.947 median** — the model is broadly confident even on data it's never seen before, which is a good sign for how well it generalizes.
+
+**A nuance on the patient-roster cross-check, worth stating honestly:** we have a 95-patient reference list, but April alone has ~317 name entries — most April patients simply aren't in that small list, so cross-checking against it alone would have falsely flagged 88% of all names, even when read correctly. We fixed this by no longer letting a roster mismatch *by itself* trigger a review flag — confidence score and DOB validity now do that. But the roster check isn't worthless: it did catch one real error that high confidence alone missed (`"Rereira, Eduardo"` — model was confident, but wrong; `"Pereira, Eduardo"` was correct). **Recommendation: keep the roster check as a visible "closest known match" column for a human reviewer's context, but don't auto-flag on it alone until we have a complete patient roster, not a 95-name sample** — same category of fix as "more labeled training data" below: it would work properly with more complete reference data, which we don't have today.
 
 ---
 
