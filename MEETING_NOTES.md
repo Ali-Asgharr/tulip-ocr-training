@@ -61,6 +61,8 @@ Several "wrong" predictions were actually *more correct* than the label we train
 
 Combined, every prediction now carries a **flagged_for_review** column — the honest, deployable version of this isn't "trust the model 100%," it's "trust the model, but auto-flag the ~15-20% it's least sure about for a human to glance at."
 
+_Correction: the first confidence-scoring pass had a bug — a required parameter (`beam_indices`) was missing from the scoring call, which silently produced a bogus 0% confidence on ~30% of predictions, **including ones that were completely correct**. Root cause found and fixed; a corrected re-scoring pass (no retraining needed, same trained model) is what section 5's numbers below are based on where noted._
+
 ---
 
 ## 5. Round 2: switching to a "handwritten text" model (in progress)
@@ -77,12 +79,19 @@ Combined, every prediction now carries a **flagged_for_review** column — the h
 | Metric | Round 1 (printed, original crops) | Round 2 (handwritten, fixed crops) |
 |---|---|---|
 | CER | 6.27% | **4.73%** |
-| Exact-match | 74.4% | 73.2% |
-| Flagged for human review | — (not built yet) | 39% |
+| Exact-match (overall) | 74.4% | 73.2% |
 
-**Reading this:** character-level accuracy improved meaningfully (6.27% → 4.73% error — roughly a quarter fewer character mistakes). Whole-field exact-match came in essentially flat (74.4% → 73.2%, within noise for an 82-image test set — a couple of rows either way moves this number by more than a point). **Net read: the handwritten base model is a genuine improvement, not a wash** — fewer character-level mistakes even where the whole field doesn't flip from wrong to right, e.g. a name that's now 11/12 letters correct instead of 9/12. Name-level and unseen-April-data breakdowns to add once the full run (see below) finishes.
+**Reading this:** character-level accuracy improved meaningfully (6.27% → 4.73% error — roughly a quarter fewer character mistakes). Whole-field exact-match came in essentially flat overall — but that flat headline number hides a real shift once you break it down by field:
 
-_Note: a Kaggle beam-search edge case crashed the run partway through the unseen-April portion (image 101/951, an over-short degenerate prediction on a likely near-blank crop broke a HuggingFace internal scoring function) — fixed and rerun in progress. Test-set numbers above are complete and final; unseen-April numbers pending._
+| Field | Round 1 (printed) | Round 2 (handwritten) | Change |
+|---|---|---|---|
+| Name | 62.9% | **68.6%** | Better — the field we most wanted to improve |
+| DOB | 82.8% | 79.3% | Slightly worse |
+| Exam type | 83.3% | 72.2% | Worse |
+
+**Honest read, not just the flattering number:** switching to a handwriting-specialized base model helped names (the hardest field, and the one with the most room to improve) but introduced *new* error types on Exam — e.g. `L-Spine` misread as `1/Spine`, `L/S` as `C/S`. Likely explanation: Exam entries are usually short, blocky, print-style shorthand rather than joined cursive, and a handwriting-tuned model may now be over-reading that as cursive. With only 18 Exam examples in the test set, this is a small enough sample that a couple of rows swing the percentage significantly — directional, not conclusive, but worth stating plainly rather than only citing the CER improvement. **Net assessment: a real improvement in character-level accuracy and in the hardest field (names), with a field-specific regression worth watching, not a clean win across the board.**
+
+Unseen-April-data numbers (real-world spot-check) pending a final confidence-scoring rerun — see the correction note above section 5.
 
 ---
 

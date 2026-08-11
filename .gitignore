@@ -1,6 +1,8 @@
 # Fine-tuned model weights (1.2GB+) - kept local only, exceeds GitHub's 100MB file limit
 trocr-tulip-final.zip
 trocr-tulip-final/
+trocr-tulip-handwritten-final.zip
+trocr-tulip-handwritten-final/
 
 __pycache__/
 *.pyc

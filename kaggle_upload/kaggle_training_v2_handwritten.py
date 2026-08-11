@@ -176,16 +176,20 @@ def generate_with_confidence(pixel_values):
         )
     text = processor.batch_decode(out.sequences, skip_special_tokens=True)[0].strip()
     try:
+        # beam_indices is required with beam search (num_beams>1) - without it,
+        # compute_transition_scores assumes beam 0 always won, which is wrong most
+        # of the time and either crashes or silently returns garbage. This was
+        # missing before and caused ~30% of predictions (including correct ones)
+        # to get a bogus confidence=0.0 and be wrongly flagged for review.
         transition_scores = model.compute_transition_scores(
-            out.sequences, out.scores, normalize_logits=True
+            out.sequences, out.scores, out.beam_indices, normalize_logits=True
         )
         valid = transition_scores[0][transition_scores[0] > -float("inf")]
         confidence = float(torch.exp(valid.mean())) if len(valid) > 0 else 0.0
     except RuntimeError:
-        # Rare edge case: a near-blank crop can produce a degenerate, very short
-        # beam-search sequence that breaks HF's internal beam-index alignment in
-        # compute_transition_scores. Treat it as automatically low-confidence
-        # instead of crashing the whole run.
+        # Fallback for any remaining genuine edge case (e.g. a fully degenerate
+        # near-blank crop) - treat as automatically low-confidence rather than
+        # crashing the run.
         confidence = 0.0
     return text, confidence
 

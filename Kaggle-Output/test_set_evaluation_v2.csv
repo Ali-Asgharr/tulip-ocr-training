@@ -1,0 +1,83 @@
+filename,column_type,ground_truth,predicted,confidence,exact_match,closest_known_name,name_match_score,flagged_for_review
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p12_r15_exam.png,exam,RT Shoulder,RT Shoulder,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p9_r15_name.png,name,"Berber, Lilia","Berber, Lilia",0.993,True,"Berber, Lilia",1.0,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p7_r9_exam.png,exam,L-Spine,L-Spine,0.998,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p2_r5_name.png,name,"Chavez, Melissa","Chavez, Melissa",0.0,True,"Chavez, Melissa",1.0,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p9_r3_name.png,name,"Perez, Juan","Perez, Juan",0.0,True,"Perez, Juan",1.0,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p7_r7_exam.png,exam,L-Spine,L-Spine,0.958,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p8_r5_name.png,name,"Galinde Gvevara, Esther","Galinde Guevara, Esther",1.0,False,"Galinde Gvevara, Esther",0.957,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p10_r11_exam.png,exam,RT Hand,RT Hand,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p5_r13_name.png,name,"Huyna, Lisa","Huyna, Lisa",0.0,True,"Huyna, Lisa",1.0,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p2_r11_dob.png,dob,6/4/1986,6/4/1986,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p6_r5_exam.png,exam,L/S,C/S,0.0,False,,,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p1_r1_dob.png,dob,5/26/1974,5/26/1974,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p10_r5_dob.png,dob,1/26/1966,1/26/1966,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p2_r9_name.png,name,"Gideon, Joshua","Gideon, Joshua",0.998,True,"Gideon, Joshua",1.0,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p4_r3_exam.png,exam,Lt.Elbow,LT-Elbow,0.986,False,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p9_r17_dob.png,dob,1/4/1962,1/4/1962,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p2_r13_dob.png,dob,9/12/1997,9/12/1997,0.988,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p11_r13_dob.png,dob,9/11/1962,9/11/1962,0.999,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p8_r5_dob.png,dob,5/24/1955,5/24/1955,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p9_r3_dob.png,dob,nan,6/20/1984,0.674,False,,,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p5_r11_name.png,name,"Arana Carlos, Guillermo","Arana Carlos, Guillermo",0.0,True,"Quezada Cardenas, Marcelino",0.44,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p5_r3_dob.png,dob,9/10/1969,9/10/1969,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p4_r13_name.png,name,"Pereira, Eduardo","Rereira, Eduardo",0.881,False,"Perez, Marco",0.571,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p2_r11_name.png,name,"Gideon, Joshua","Gideon, Joshua",0.0,True,"Gideon, Joshua",1.0,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p4_r17_name.png,name,"Contreras, Yokenda","Contreras, Yolanda",0.942,False,"Contreras, Yolanda",1.0,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p11_r17_dob.png,dob,12/14/1973,12/16/1973,0.994,False,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p1_r9_dob.png,dob,1/26/2006,1/26/2006,0.997,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p2_r19_name.png,name,"Castro, Jeorge","Castro, Jeorge",0.999,True,"Caraveo, Jose",0.593,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p4_r1_name.png,name,"Flores Torres, Claudia","Flores Torres, Claudia",0.0,True,"Flores Torres, Claudia",1.0,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p6_r5_name.png,name,Trillo Patricia,Trillo Patricia,0.0,True,"Williams, Patricia",0.727,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p12_r19_name.png,name,"Teo Valdez, Antulio","Teg Valdez, Anbulio",0.665,False,"Valdez, Ruth",0.581,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p7_r13_dob.png,dob,6/30/1977,6/30/1977,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p11_r15_exam.png,exam,C/S,C/S,0.0,True,,,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p5_r11_dob.png,dob,3/18/1982,3/18/1982,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p10_r17_dob.png,dob,5/1/1994,3/10/1994,0.992,False,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p11_r9_name.png,name,"Perez, Adolfo","Perez, Adolfo",0.989,True,"Perez, Adolfo",1.0,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p11_r11_name.png,name,"Stadlman, Bill","Stadlman, Bill",1.0,True,"Stadlman, Bill",1.0,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p11_r19_name.png,name,"Soto, Pete","Seto, Pete",0.0,False,"Soto, Pete",0.9,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p2_r11_exam.png,exam,L-Spine,L-Spine,0.0,True,,,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p2_r9_dob.png,dob,6/4/1986,6/4/1986,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p6_r17_exam.png,exam,RT Hand,RT Hand,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p9_r7_name.png,name,"Ponce, Brandy","Prince, Brandy",0.0,False,"Ponce, Brandy",0.889,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p8_r3_name.png,name,"Galinde Gvevara, Esther","Galinde Guevara, Esther",1.0,False,"Galinde Gvevara, Esther",0.957,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p10_r11_dob.png,dob,1/13/1976,1/13/1976,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p6_r15_name.png,name,"Williams, Patricia","Williams, Patricia",0.0,True,"Williams, Patricia",1.0,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p11_r15_name.png,name,"Cortez Chavez, Anai","Cortez Chavez, Anai",0.999,True,"Cortez, Cira",0.581,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p3_r9_dob.png,dob,3/31/2006,3/31/2006,0.9,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p10_r11_name.png,name,"Casique, Sandra","Casique, Sandra",0.0,True,"Davis, Kendra",0.571,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p2_r7_exam.png,exam,L-Spine,L-Spine,0.999,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p9_r15_name.png,name,"Gutierrez Vargas, Maria","Gutierrez Vargas, Maria",0.999,True,"Gomez, Maria",0.571,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p12_r5_name.png,name,"Sanchez, Delia","Sanchez, Delia",0.999,True,"Sanchez, Delia",1.0,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p2_r5_name.png,name,"Gastelum Santa Maria, Anabel","Gastelum Santa Maria, Anabel",0.0,True,"Gastelum Santa Maria, Anabel",1.0,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p2_r17_dob.png,dob,8/8/1969,8/8/1969,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p10_r1_name.png,name,"Salazar, Cassandra","Salazar, Cassandra",0.0,True,Salazar Cassandra,0.971,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p7_r9_dob.png,dob,1/28/1979,1/28/1979,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p1_r1_name.png,name,"Montaro Casique, Sandra","Montero Casique, Sandra",0.96,False,"Casique, Sandra, Montero Casique, Sandra",0.73,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p9_r7_exam.png,exam,RT Elbow,RT Elbow,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p6_r3_dob.png,dob,1/7/1963,1/7/1963,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p7_r15_exam.png,exam,RT Shoulder,RT Shoulder,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p11_r1_exam.png,exam,L-Spine,1/Spine,0.0,False,,,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p4_r15_dob.png,dob,12/18/1996,12/2/18/1996,0.957,False,,,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p10_r9_dob.png,dob,7/28/2004,7/28/2004,0.918,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p2_r13_exam.png,exam,LT Shoulder,LT Shoulder,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p6_r1_dob.png,dob,1/13/1976,1/13/1976,0.993,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p6_r9_dob.png,dob,10/19/1990,10/19/1990,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p6_r3_name.png,name,"Priego Martinez, Miguel","Priego Martinez, Miguel",1.0,True,"Priego Martinez, Miguel",1.0,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p5_r9_name.png,name,"Ohigashi, Kumiko","Chigashi, Kumiko",0.0,False,"Ohigashi, Kumiko",0.938,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p5_r15_name.png,name,"Barrlos, Manuel","Barrios, Manuel",0.999,False,"Barrios, Manuel",1.0,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p5_r1_name.png,name,"Rios Forero, Rud","Rtos Forero, Rud",0.922,False,"Rios Forero, Rud",0.938,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p9_r5_exam.png,exam,L-shoul,L-shouler,0.97,False,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p4_r7_name.png,name,"Castillo, Jacquelin","Castillo, Jacquelin",0.0,True,"Castillo, Miguel",0.743,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p10_r3_dob.png,dob,nan,6/17/1979,0.857,False,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p10_r5_dob.png,dob,6/25/1969,6/25/1969,1.0,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p6_r3_dob.png,dob,10/18/1970,10/15/1970,0.97,False,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p4_r9_exam.png,exam,LT Wrist,LT Wrist,0.0,True,,,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p2_r3_exam.png,exam,Rt Shoulder,RT Shoulder,0.0,False,,,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_11_TO_MAY_15_2026_p8_r3_dob.png,dob,8/29/1968,8/29/1968,0.0,True,,,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p3_r17_exam.png,exam,RT elbow,RT elbow,0.0,True,,,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p5_r13_dob.png,dob,9/10/1969,9/10/1969,0.999,True,,,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p12_r17_name.png,name,"Quintero, Nathan","Quintero, Nathan",0.993,True,"Quintero, Nathan",1.0,False
+TULIP_RADIOLOGY_MRI_LOGS_MAY_6_TO_MAY_9_2026_p8_r11_name.png,name,"Gomez, Maria","Gomez, Maria",0.0,True,"Gomez, Maria",1.0,True
+TULIP_RADIOLOGY_MRI_LOGS_MAY_1_TO_MAY_5_2026_p5_r11_name.png,name,"Arroyo, Jose","Arroyo, Jose",0.0,True,"Arroyo, Jose",1.0,True
