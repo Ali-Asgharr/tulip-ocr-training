@@ -7,3 +7,6 @@ __pycache__/
 
 # Kaggle upload package (duplicates images/ + imagess/ + csvs already tracked above)
 kaggle_upload/*.zip
+
+# Backup of pre-fix crops, kept locally only (original images already in git history)
+images_backup_original/
