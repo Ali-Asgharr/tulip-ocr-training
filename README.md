@@ -28,7 +28,7 @@ The project follows the pipeline order — lower numbers happen first:
 | [04_labels/](04_labels/) | All label CSVs: `train.csv`/`val.csv`/`test.csv` (the labeled split used for training), `april_crops_unlabeled.csv` (April filenames with blank text, not yet labeled), `unique-names.csv` (95-patient reference roster), `manual_label_corrections.xlsx` (the Excel file used to hand-correct labels). |
 | [05_pipeline_scripts/](05_pipeline_scripts/) | The data-prep pipeline, numbered in execution order — see below. |
 | [06_kaggle_notebooks/](06_kaggle_notebooks/) | Scripts meant to be pasted into a Kaggle GPU notebook — training, inference, evaluation. Also holds `data_package.zip`, the packaged data you upload to Kaggle as a dataset input — **not in git** (regenerate on demand, it's just images/ + labels/ zipped together). |
-| [07_results/](07_results/) | Output CSVs from both model versions — predictions, accuracy, confidence scores. |
+| [07_results/](07_results/) | Output CSVs from both model versions — predictions, accuracy, confidence scores. **[Tulip_OCR_CTO_Review.xlsx](07_results/Tulip_OCR_CTO_Review.xlsx)** is the presentation-ready workbook (one row per patient record, color-coded matches/flags) — built from those CSVs by `build_cto_review_workbook.py`; rerun that script any time the underlying CSVs change. |
 | `models/` | **Not in git** (1.3GB each, exceeds GitHub's 100MB limit) — the two trained models, local only. |
 
 ---
