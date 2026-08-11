@@ -1,7 +1,12 @@
+import os
 import pandas as pd
 
-# 1. Load your perfectly synced data
-csv_path = r'C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training\labels.csv'
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LABELS_DIR = os.path.join(PROJECT_ROOT, "04_labels")
+
+# 1. Load your perfectly synced data (the fully labeled CSV, ready to split - e.g. once
+# april_crops_unlabeled.csv has had its Text column filled in and renamed accordingly)
+csv_path = os.path.join(LABELS_DIR, "april_crops_unlabeled.csv")
 df = pd.read_csv(csv_path)
 
 # 2. Shuffle the data randomly so the split is fair
@@ -18,9 +23,9 @@ val_df = df.iloc[train_end:val_end]  # Rows 653 to 734
 test_df = df.iloc[val_end:]          # Rows 735 to 815
 
 # 5. Save them as new CSV files
-train_df.to_csv(r'C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training\train.csv', index=False)
-val_df.to_csv(r'C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training\val.csv', index=False)
-test_df.to_csv(r'C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training\test.csv', index=False)
+train_df.to_csv(os.path.join(LABELS_DIR, "train.csv"), index=False)
+val_df.to_csv(os.path.join(LABELS_DIR, "val.csv"), index=False)
+test_df.to_csv(os.path.join(LABELS_DIR, "test.csv"), index=False)
 
 print("--- DATA SPLIT COMPLETE ---")
 print(f"Training Set: {len(train_df)} rows")

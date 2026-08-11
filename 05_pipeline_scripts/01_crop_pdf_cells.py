@@ -8,9 +8,10 @@ import csv
 import re
 
 # --- CONFIGURATION ---
-PDF_FOLDER = r"C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training\pdfss"
-DATASET_DIR = r"C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training"
-IMAGES_DIR = os.path.join(DATASET_DIR, "imagess")
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PDF_FOLDER = os.path.join(PROJECT_ROOT, "02_prepped_pdfs", "april")
+DATASET_DIR = PROJECT_ROOT
+IMAGES_DIR = os.path.join(PROJECT_ROOT, "03_cropped_cells", "april_unlabeled")
 DPI = 300
 
 # EXACT COLUMN PERCENTAGES
@@ -129,7 +130,7 @@ for pdf_path in pdf_files:
 
     doc.close()
 
-csv_path = os.path.join(DATASET_DIR, "labels.csv")
+csv_path = os.path.join(DATASET_DIR, "04_labels", "april_crops_unlabeled.csv")
 with open(csv_path, mode='w', newline='', encoding='utf-8') as f:
     writer = csv.writer(f)
     writer.writerow(['filename', 'text', 'column_type'])
@@ -149,8 +150,8 @@ print(f"Labels saved to: {csv_path}")
 # import re
 
 # # --- CONFIGURATION ---
-# PDF_FOLDER = r"C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training\pdfss"
-# DATASET_DIR = r"C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training"
+# PDF_FOLDER = os.path.join(PROJECT_ROOT, "02_prepped_pdfs", "april")
+# DATASET_DIR = PROJECT_ROOT
 # IMAGES_DIR = os.path.join(DATASET_DIR, "imagess")
 # DPI = 300
 
@@ -277,7 +278,7 @@ print(f"Labels saved to: {csv_path}")
 
 #     doc.close()
 
-# csv_path = os.path.join(DATASET_DIR, "labels.csv")
+# csv_path = os.path.join(DATASET_DIR, "04_labels", "april_crops_unlabeled.csv")
 # with open(csv_path, mode='w', newline='', encoding='utf-8') as f:
 #     writer = csv.writer(f)
 #     writer.writerow(['filename', 'text', 'column_type'])

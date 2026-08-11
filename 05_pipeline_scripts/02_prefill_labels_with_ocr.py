@@ -5,9 +5,12 @@ from PIL import Image
 from transformers import TrOCRProcessor, VisionEncoderDecoderModel
 
 # --- CONFIGURATION ---
-DATASET_DIR = r"C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training"
-IMAGES_DIR = os.path.join(DATASET_DIR, "images")
-LABELS_CSV = os.path.join(DATASET_DIR, "labels.csv")
+# Used originally to pre-fill the May labels (now already in 04_labels/train,val,test.csv).
+# The natural next use is the still-unlabeled April crops below.
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATASET_DIR = PROJECT_ROOT
+IMAGES_DIR = os.path.join(PROJECT_ROOT, "03_cropped_cells", "april_unlabeled")
+LABELS_CSV = os.path.join(PROJECT_ROOT, "04_labels", "april_crops_unlabeled.csv")
 
 print("Loading TrOCR model to pre-fill labels...")
 device = "cpu" # CPU is fine for this, it just takes a few minutes

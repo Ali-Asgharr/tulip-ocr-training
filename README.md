@@ -1,78 +1,74 @@
 # Tulip Radiology OCR — Project Overview
 
 **Goal:** Automatically extract Patient Name, Date of Birth, and Exam Performed from
-scanned Tulip Radiology MRI log sheets (PDF tables), using a fine-tuned handwriting/print
-OCR model, instead of manual data entry.
+scanned Tulip Radiology MRI log sheets (PDF tables), using a fine-tuned handwriting OCR
+model, instead of manual data entry.
 
-**Model:** [microsoft/trocr-base-printed](https://huggingface.co/microsoft/trocr-base-printed),
-fine-tuned on ~816 hand-labeled cells cropped from real log sheets.
+**Status as of 2026-08-11:** Two model versions trained and evaluated on Kaggle GPU.
+See [MEETING_NOTES.md](MEETING_NOTES.md) for the full presentation-ready writeup
+(results, error analysis, recommendations). This file is the technical map of the project.
 
-**Status as of 2026-08-10:** Model is trained and downloaded. Being validated on real,
-never-before-seen data before being trusted for production use. No formal accuracy
-number has been recorded yet — that's the current task (see "Next Steps").
-
----
-
-## The Pipeline
-
-Scanned PDF logs go through five stages to become a working OCR model:
-
-| Stage | Script | What it does |
+| | v1 — printed base | v2 — handwritten base (current best) |
 |---|---|---|
-| 1. Crop cells | [data-creation.py](data-creation.py) | Detects table grid lines in each PDF page (OpenCV), crops out the Name / DOB / Exam cell for every row, saves each as a PNG. Produces `labels.csv` with filenames but blank text. |
-| 2. Pre-fill text | [label-filling.py](label-filling.py) | Runs a generic pretrained model (`trocr-base-handwritten`) over the crops to guess the text, so a human only has to fix typos instead of typing from scratch. |
-| 3. Human correction | *(manual, in Excel)* | [label-data-copy.xlsx](label-data-copy.xlsx) — the pre-filled guesses were manually corrected against the source PDFs. This is the actual "ground truth" labeling step. |
-| 4. Clean + sync | [label-cleaning.py](label-cleaning.py) | Removes any images that don't have a corresponding label (keeps `images/` and `labels.csv` in sync). |
-| 5. Split | [split-data.py](split-data.py) | Splits the 816 labeled rows 80/10/10 into `train.csv` / `val.csv` / `test.csv`. |
-| 6. Fine-tune | [model-training.txt](model-training.txt) | Kaggle notebook script. Fine-tunes `trocr-base-printed` for 10 epochs on `train.csv`/`val.csv`, evaluates on `test.csv`, saves the result. **This produced `trocr-tulip-final.zip`.** |
-| 7. Inference | [run_inference.py](run_inference.py) (local, slow) / [kaggle_upload/kaggle_inference_notebook.py](kaggle_upload/kaggle_inference_notebook.py) (Kaggle GPU, current approach) | Loads the fine-tuned model and runs OCR on new images. |
-
----
-
-## What data was actually used to train the model
-
-This is important context — the model has **only ever seen 3 of the 5 available May PDFs**:
-
-- ✅ **Used for training/validation/test:** May 1–5, May 6–9, May 11–15 → 816 labeled crops → `images/`
-- ⚠️ **Never used at all — genuinely unseen real data:**
-  - May 16–20, May 21–26 (2 PDFs, not even cropped yet)
-  - All 6 April PDFs — already cropped into 951 images (`imagess/`) via `data-creation.py`, but **no ground truth was ever typed in** for these (`labels.csv` text column is blank). This is the best available stand-in for "real world" data.
-
-This is why testing on `imagess/` (the April crops) matters: it's the closest thing we have
-to how the model performs on data it wasn't tuned to.
+| Base model | `microsoft/trocr-base-printed` | `microsoft/trocr-base-handwritten` |
+| Character Error Rate | 6.27% | **4.73%** |
+| Results | [07_results/v1_printed/](07_results/v1_printed/) | [07_results/v2_handwritten/](07_results/v2_handwritten/) |
 
 ---
 
 ## Folder Guide
 
-| Folder / File | Contents |
+The project follows the pipeline order — lower numbers happen first:
+
+| Folder | Contents |
 |---|---|
-| `2026 Apr Logs/`, `2026 May Logs/` | Original scanned PDF logs as received (source of truth). |
-| `pdfs/` | May PDFs, prepped for cropping. |
-| `pdfss/` | April PDFs, rotated/prepped for cropping (note the double-s — informal naming, not a duplicate). |
-| `images/` | 816 cropped cells from the **3 May PDFs used in training** (Name/DOB/Exam, one PNG per cell). |
-| `imagess/` | 951 cropped cells from **all 6 April PDFs** — real, unseen, unlabeled data (double-s again, distinguishes from `images/`). |
-| `labels.csv` | All cropped cells from the April run, filenames only, text blank (never labeled). |
-| `train.csv` / `val.csv` / `test.csv` | The 653/83/83 labeled split actually used for training/validation/testing. |
-| `unique-names.csv` | A manually curated reference list of known patient names/DOBs/exams, likely used to cross-check labels. |
-| `trocr-tulip-final.zip` | **The trained model.** Kept out of git (1.3GB, exceeds GitHub's 100MB limit) — local only. |
-| `predictions.csv` | Output of the (interrupted) local inference run — superseded by the Kaggle run. |
-| `kaggle_upload/` | Packaged data (`tulip-inference-data.zip`) + notebook script for running evaluation/inference on Kaggle's free GPU. |
-| `run_inference.py` | Local CPU inference script (kept for reference; too slow for the full 951-image set — ~5s/image on CPU vs GPU). |
+| [01_raw_pdfs/](01_raw_pdfs/) | Original scanned PDF logs exactly as received (source of truth). `april/`, `may/`, plus the original `.rar` archive. |
+| [02_prepped_pdfs/](02_prepped_pdfs/) | PDFs prepped for cropping (April copies were rotated to correct orientation; May copies didn't need it). |
+| [03_cropped_cells/](03_cropped_cells/) | Individual Name/DOB/Exam cell images cropped out of each PDF page. `may_labeled/` (1416 crops, used for training) vs `april_unlabeled/` (951 crops, real unseen data, no ground truth). |
+| [04_labels/](04_labels/) | All label CSVs: `train.csv`/`val.csv`/`test.csv` (the labeled split used for training), `april_crops_unlabeled.csv` (April filenames with blank text, not yet labeled), `unique-names.csv` (95-patient reference roster), `manual_label_corrections.xlsx` (the Excel file used to hand-correct labels). |
+| [05_pipeline_scripts/](05_pipeline_scripts/) | The data-prep pipeline, numbered in execution order — see below. |
+| [06_kaggle_notebooks/](06_kaggle_notebooks/) | Scripts meant to be pasted into a Kaggle GPU notebook — training, inference, evaluation. |
+| [07_results/](07_results/) | Output CSVs from both model versions — predictions, accuracy, confidence scores. |
+| `models/` | **Not in git** (1.3GB each, exceeds GitHub's 100MB limit) — the two trained models, local only. |
+| [misc_reference_docs/](misc_reference_docs/) | Business/scheduling spreadsheets not directly part of the OCR pipeline. |
 
 ---
 
-## Next Steps (in progress)
+## The Pipeline
 
-1. **Run `kaggle_upload/kaggle_inference_notebook.py` on Kaggle (GPU)** — produces two things:
-   - `test_set_evaluation.csv` — the model's accuracy (CER, exact-match rate) against the 83 labeled test images. **This is the headline number for the CTO meeting.**
-   - `predictions_unseen_april.csv` — predictions on all 951 real, never-touched April images, for spot-checking against the source PDFs.
-2. Spot-check a sample of the April predictions against the original PDF pages to sanity-check real-world accuracy (no ground truth exists for these, so this is manual review, not an automatic score).
-3. Decide whether accuracy is good enough to trust for the 2 untouched May PDFs and future logs, or whether more labeled training data is needed.
+| Stage | Script | What it does |
+|---|---|---|
+| 1. Crop cells | [01_crop_pdf_cells.py](05_pipeline_scripts/01_crop_pdf_cells.py) | Detects table grid lines in each PDF page (OpenCV), crops out the Name/DOB/Exam cell for every row, saves each as a PNG. |
+| 2. Pre-fill text | [02_prefill_labels_with_ocr.py](05_pipeline_scripts/02_prefill_labels_with_ocr.py) | Runs a generic pretrained model over the crops to guess the text, so a human only has to fix typos instead of typing from scratch. |
+| 3. Human correction | *(manual, in Excel)* | [manual_label_corrections.xlsx](04_labels/manual_label_corrections.xlsx) — the pre-filled guesses were manually corrected against the source PDFs. This is the actual "ground truth" labeling step. |
+| 4. Clean + sync | [03_sync_images_to_labels.py](05_pipeline_scripts/03_sync_images_to_labels.py) | Removes any images that don't have a corresponding label. |
+| 5. Split | [04_split_train_val_test.py](05_pipeline_scripts/04_split_train_val_test.py) | Splits labeled rows 80/10/10 into train/val/test. |
+| 6. Fix crop truncation | [05_fix_name_crop_truncation.py](05_pipeline_scripts/05_fix_name_crop_truncation.py) | Re-crops the Name column with a wider boundary — the original crops were clipping trailing cursive letters. Applied after v1 training, before v2. |
+| 7. Fine-tune (v1 & v2) | [06_kaggle_notebooks/v1_printed_train.py](06_kaggle_notebooks/v1_printed_train.py), [v2_handwritten_train_and_eval.py](06_kaggle_notebooks/v2_handwritten_train_and_eval.py) | Kaggle GPU notebooks. Fine-tune the base model on `train.csv`/`val.csv`, evaluate on `test.csv`. |
+| 8. Inference / re-scoring | [v1_printed_inference_eval.py](06_kaggle_notebooks/v1_printed_inference_eval.py), [v2_handwritten_rescore_fixed_confidence.py](06_kaggle_notebooks/v2_handwritten_rescore_fixed_confidence.py) | Loads a trained model and runs OCR on new images, with confidence scoring and patient-roster cross-checking. |
+| (reference) | [06_local_inference_reference_only.py](05_pipeline_scripts/06_local_inference_reference_only.py) | CPU-only local inference — kept for reference/quick checks; too slow (~5s/image) for real runs, which happen on Kaggle GPU. |
+| (diagnostic) | [diagnose_ditto_marks.py](05_pipeline_scripts/diagnose_ditto_marks.py) | Checked whether repeat-patient rows (multiple exams, one visit) use ditto marks or blank cells that the crop pipeline might silently drop. Confirmed: they don't — the tech rewrites Name/DOB by hand each time. |
 
-## Known Issue Already Fixed
+---
 
-The model's exported `generation_config.json` had `use_cache: false` (a leftover from
-gradient checkpointing during training), which silently disables KV-caching and makes
-generation several times slower than it should be. Both inference scripts explicitly
-re-enable it (`model.generation_config.use_cache = True`).
+## What data was actually used to train the model
+
+The model has **only ever seen 3 of the 5 available May PDFs**:
+
+- ✅ **Used for training/validation/test:** May 1–5, May 6–9, May 11–15 → labeled crops → `03_cropped_cells/may_labeled/`
+- ⚠️ **Never labeled — genuinely unseen real-world data:**
+  - May 16–20, May 21–26 (2 PDFs, cropped but never had ground truth typed in)
+  - All 6 April PDFs → `03_cropped_cells/april_unlabeled/` (951 crops, `04_labels/april_crops_unlabeled.csv` has filenames but blank text)
+
+This is why testing on the April crops matters — it's the closest thing available to how the model performs on data it wasn't tuned to.
+
+---
+
+## Known Issues Already Fixed
+
+1. **`use_cache: false` in the exported model config** (leftover from gradient checkpointing during training) — silently disabled KV-caching and made inference several times slower than necessary. Fixed by explicitly re-enabling it after loading.
+2. **Name column crop truncation** — the original crops had ~0 margin on the right edge, cutting off trailing cursive letters. Fixed in `05_fix_name_crop_truncation.py`, all training crops regenerated.
+3. **Confidence-scoring bug** — `compute_transition_scores` was missing a required `beam_indices` argument for beam search, silently producing a bogus 0% confidence on ~30% of predictions, including correct ones. Fixed in the v2 Kaggle notebooks.
+4. **Patient-roster cross-check over-flagging** — the 95-name reference roster doesn't cover most real patients, so matching against it alone falsely flagged the majority of correct names. It's now an informational column, not an automatic flag trigger.
+
+See [MEETING_NOTES.md](MEETING_NOTES.md) for full results, error analysis, and recommendations.

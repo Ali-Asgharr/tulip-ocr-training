@@ -1,14 +1,11 @@
-# Fine-tuned model weights (1.2GB+) - kept local only, exceeds GitHub's 100MB file limit
-trocr-tulip-final.zip
-trocr-tulip-final/
-trocr-tulip-handwritten-final.zip
-trocr-tulip-handwritten-final/
+# Fine-tuned model weights (1.2GB+ each) - kept local only, exceeds GitHub's 100MB file limit
+models/
 
 __pycache__/
 *.pyc
 
-# Kaggle upload package (duplicates images/ + imagess/ + csvs already tracked above)
-kaggle_upload/*.zip
+# Kaggle data upload package (duplicates 03_cropped_cells/ + 04_labels/ already tracked)
+06_kaggle_notebooks/data_package.zip
 
-# Backup of pre-fix crops, kept locally only (original images already in git history)
-images_backup_original/
+# Backup of pre-crop-fix images, kept locally only (original images already in git history)
+03_cropped_cells/may_labeled_backup_pre_crop_fix/

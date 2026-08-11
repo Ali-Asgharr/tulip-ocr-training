@@ -7,10 +7,11 @@ import glob
 import shutil
 
 # --- CONFIGURATION ---
-PDF_FOLDER = r"C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training\pdfs"
-DATASET_DIR = r"C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training"
-IMAGES_DIR = os.path.join(DATASET_DIR, "images")
-BACKUP_DIR = os.path.join(DATASET_DIR, "images_backup_original")
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PDF_FOLDER = os.path.join(PROJECT_ROOT, "02_prepped_pdfs", "may")
+DATASET_DIR = PROJECT_ROOT
+IMAGES_DIR = os.path.join(PROJECT_ROOT, "03_cropped_cells", "may_labeled")
+BACKUP_DIR = os.path.join(PROJECT_ROOT, "03_cropped_cells", "may_labeled_backup_pre_crop_fix")
 DPI = 300
 
 COL_NAME_START = 0.019
@@ -145,7 +146,7 @@ print(f"\nDone. Regenerated {regenerated_count} crops into: {IMAGES_DIR}")
 import csv
 missing = []
 for split in ["train.csv", "val.csv", "test.csv"]:
-    path = os.path.join(DATASET_DIR, split)
+    path = os.path.join(DATASET_DIR, "04_labels", split)
     with open(path, encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:

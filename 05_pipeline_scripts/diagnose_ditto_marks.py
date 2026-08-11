@@ -4,7 +4,8 @@ import numpy as np
 import glob
 import os
 
-PDF_FOLDER = r"C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training\pdfss"
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PDF_FOLDER = os.path.join(PROJECT_ROOT, "02_prepped_pdfs", "april")
 DPI = 300
 
 COL_NAME_START = 0.019

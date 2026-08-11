@@ -6,9 +6,12 @@ from PIL import Image
 from transformers import TrOCRProcessor, VisionEncoderDecoderModel
 
 # --- CONFIGURATION ---
-MODEL_DIR = r"C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training\trocr-tulip-final"
-IMAGES_DIR = r"C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training\imagess"
-OUTPUT_CSV = r"C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training\predictions.csv"
+# Reference only - this is slow on CPU (~5s/image). Real runs happen on Kaggle GPU,
+# see 06_kaggle_notebooks/. Kept here in case you ever need a quick local sanity check.
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL_DIR = os.path.join(PROJECT_ROOT, "models", "v1_printed")
+IMAGES_DIR = os.path.join(PROJECT_ROOT, "03_cropped_cells", "april_unlabeled")
+OUTPUT_CSV = os.path.join(PROJECT_ROOT, "07_results", "local_cpu_reference_run.csv")
 LIMIT = None  # set to an int to only process the first N images (for a quick timing test)
 
 device = "cuda" if torch.cuda.is_available() else "cpu"

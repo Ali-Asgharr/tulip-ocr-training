@@ -3,9 +3,10 @@ import pandas as pd
 import shutil
 
 # 1. Set your paths
-csv_file_path = r'C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training\labels.csv'  
-images_folder_path = r'C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training\images'
-trash_folder_path = r'./orphaned_images' # Where we will hide the extra images
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+csv_file_path = os.path.join(PROJECT_ROOT, "04_labels", "april_crops_unlabeled.csv")
+images_folder_path = os.path.join(PROJECT_ROOT, "03_cropped_cells", "may_labeled")
+trash_folder_path = os.path.join(PROJECT_ROOT, "03_cropped_cells", "orphaned_images")  # Where we will hide the extra images
 
 # Create the trash folder if it doesn't exist
 os.makedirs(trash_folder_path, exist_ok=True)
@@ -44,8 +45,8 @@ print(f"WARNING: {len(missing_images)} images are in your CSV but missing from t
 # import os
 # import pandas as pd
 
-# csv_file_path = r'C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training\labels.csv'
-# images_folder_path = r'C:\Users\ali.asghar\OneDrive - MSFT\Desktop\Tulip-Data-Training\images'
+# csv_file_path = os.path.join(PROJECT_ROOT, "04_labels", "april_crops_unlabeled.csv")
+# images_folder_path = os.path.join(PROJECT_ROOT, "03_cropped_cells", "may_labeled")
 
 # df = pd.read_csv(csv_file_path)
 # labeled_images = set(df['Filename'].astype(str).str.strip().tolist())
