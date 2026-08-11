@@ -4,3 +4,6 @@ trocr-tulip-final/
 
 __pycache__/
 *.pyc
+
+# Kaggle upload package (duplicates images/ + imagess/ + csvs already tracked above)
+kaggle_upload/*.zip
